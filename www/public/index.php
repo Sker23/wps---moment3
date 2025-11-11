@@ -1,3 +1,14 @@
+<?php
+    // PUNKT 1
+    session_start();
+    // PUNKT 2    
+    if(isset($_POST['password'])){
+        if($_POST['password']=='12345' && $_POST['username']=='admin'){
+            $_SESSION['inLoggad'] = true;    
+        }
+    }    
+?>
+
 <!doctype html>
 <html lang="sv">
 
@@ -10,46 +21,53 @@
 <body>
 	<div id="wrapper">
 		<header>
-			<h1>Webbserverprogrammering 1 med Bygren</h1>
+			<?php include("inc/header.php"); ?>
 		</header>
 		<!-- header -->
 
 		<section id="leftColumn">
 			<nav>
-				<h1>Innehåll</h1>
-				<ul>
-					<li><a href="index.php">Hem</a></li>
-					<li><a href="pages/blogg.php">Blogg</a></li>
-					<li><a href="pages/bilder.php">Bilder</a></li>
-					<li><a href="pages/Kontakt.php">Kontakt</a></li>
-				</ul>
+				<?php include("inc/meny.php"); ?>
 			</nav>
 			<aside>
-				<h1>Namn</h1>
-				<p>
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-					Nulla tristique elementum nisl, et vehicula neque laoreet ut.
-					Praesent sed ultrices purus.
-				</p>
+				<?php include("inc/aside.php"); ?>
 			</aside>
 		</section>
 		<!-- End leftColumn -->
 
 		<main role="main">
 			<section>
-				<hgroup>
-					<h1>Välkommen till Webbserverprogrammering 1</h1>
-					<h2>Moment 3</h2>
-				</hgroup>
+				<!-- Lägg in innehållet här -->
+				<?php
+				$page = "start";
+				if (isset($_GET['page']))
+					$page = $_GET['page'];
 
-				<p>Min sida</p>
+				switch ($page) {
+					case 'loggin':
+						include('pages/loggin.php');
+						break;
+					case 'blogg':
+						include('pages/blogg.php');
+						break;
+					case 'bilder':
+						include('pages/bilder.php');
+						break;
+					case 'kontakt':
+						include('pages/kontakt.php');
+						break;
+
+					default:
+						include('pages/start.php');
+				}
+				?>
+
 			</section>
 		</main>
 		<!-- End main -->
 
 		<footer>
-			<span id="footerLeft">© Sidlayoutarna</span>
-			<span id="footerRight"><a href="mailto:xxx@doman">xxx@doman</a></span>
+			<?php include("inc/footer.php") ?>
 		</footer>
 		<!-- End footer -->
 	</div>
